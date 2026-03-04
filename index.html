@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kayz-Music-Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="music-player">
+            <nav>
+                <div class="circle">
+                <img src="mediamusic/bb.png" >
+                </div>
+                <div class="circle">
+                    <img src="mediamusic/nav.png">
+                </div>
+            </nav>
+            <img src="mediamusic/thumbnailmusic.png" class="song-img">
+            <h1>blue</h1>
+            <p>yung kai</p>
+             <audio  id="song">
+                <source src="mediamusic/On The Flip - The Grey Room _ Density & Time.mp3" type="audio/mpeg">
+             </audio>
+             <input type="range" value="0" id="progress">
+             <div class="controls">
+                <div> <img src="mediamusic/backw.png"></div>
+                <div onclick="playPause()"><img src="mediamusic/play.png" id="ctrlIcon"></div>
+                
+                <div><img src="mediamusic/forwa.png"></div>
+
+
+                
+             </div>
+
+
+        </div>
+    </div>
+<script>
+    let progress=document.getElementById("progress");
+    let song=document.getElementById("song");
+    let ctrlIcon=document.getElementById("ctrlIcon");
+ 
+let isPlaying = false;
+
+function playPause() {
+    if (!isPlaying) {
+        song.play();
+        ctrlIcon.src = "mediamusic/pause.png"; // switch to pause
+        isPlaying = true;
+    } else {
+        song.pause();
+        ctrlIcon.src = "mediamusic/play.png"; // switch to play
+        isPlaying = false;
+    }
+}
+song.addEventListener('timeupdate', () => {
+    progress.value = (song.currentTime / song.duration) * 100;
+});
+
+progress.addEventListener('input', () => {
+    song.currentTime = (progress.value / 100) * song.duration;
+});
+
+
+    
+    
+</script>
+
+
+</body>
+</html>
